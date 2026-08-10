@@ -1,4 +1,4 @@
-const CACHE = "diretrice-v2";
+const CACHE = "diretrice-v3";
 const ARQUIVOS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
