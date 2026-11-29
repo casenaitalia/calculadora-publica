@@ -435,11 +435,11 @@ body.com-barra{padding-bottom:74px}
   </div>
 
   <div class="oferta" id="ofertaDois">
-    <span class="etiqueta o">O próximo passo</span>
+    <span class="etiqueta o">E se quiser alguém do seu lado</span>
     <h3 class="of-tit">Cabe. Agora vem<br>a parte <em class="ouro-txt">de vocês dois</em>.</h3>
     <ul class="entrega">
       <li><b>Onde casar a dois</b>Quais igrejas aceitam casais de fora, e em que horários.</li>
-      <li><b>Quem contratar, e quem não</b>Num casamento a dois, metade do orçamento tradicional perde a função. Eu te mostro o que dá para não contratar sem perder nada.</li>
+      <li><b>Quem contratar, e quem não</b>Sem convidados, muita coisa do orçamento de sempre deixa de fazer sentido. Eu te mostro o que dá para não contratar sem perder nada.</li>
       <li><b>O roteiro do dia</b>A luz, a igreja, o barco, o jantar. Num casamento a dois, o dia é frágil, e precisa de plano.</li>
     </ul>
     <a class="cta ouro" id="linkDois" style="text-decoration:none;text-align:center;display:block" href="#" target="_blank" rel="noopener">Conversar com a Vívi</a>
@@ -642,7 +642,7 @@ function mostrar(R,nome){
       $("alavTitulo").textContent="O que ainda cabe no seu orçamento";
       h+=linhaAlav("Um filme do dia",rea(1000)+" a "+rea(1800), "Videomaker de elopement, de 4 a 6 horas, com um filme curto e um reel.");
       h+=linhaAlav("Um passeio de barco",rea(170)+" a "+rea(500)+" por hora", "Nos lagos, uma hora de barco clássico rende as fotos mais bonitas do dia.");
-      h+=linhaAlav("E o que não contratar","", "Num casamento a dois, metade do orçamento tradicional existe para os convidados. Tirar isso sem perder nada é o que eu ensino.");
+      h+=linhaAlav("E o que não contratar","", "Decoração de mesa, som, bolo grande, lembrancinha: num casamento a dois, muita coisa do orçamento de sempre deixa de fazer sentido. Saber o que dá para não contratar, sem perder nada, é o que eu ensino.");
     }
   } else {
     const ganhos=[];
@@ -687,12 +687,13 @@ function mostrar(R,nome){
   }
   $("blocoBonus").style.display=bonus?"":"none"; $("bonusTxt").textContent=bonus;
 
-  $("ofertaMetodo").style.display = st.pax===2 ? "none" : "";
+  $("ofertaMetodo").style.display = "";
   $("ofertaDois").style.display   = st.pax===2 ? "" : "none";
+  document.querySelector(".bloco.mentoria").style.display = st.pax===2 ? "none" : "";
 
   $("resultado").classList.add("on","fade");
   $("perguntas").style.display="none";
-  if(st.pax!==2){ $("barraMetodo").classList.add("on"); document.body.classList.add("com-barra"); }
+  $("barraMetodo").classList.add("on"); document.body.classList.add("com-barra");
   setTimeout(()=>$("resultado").scrollIntoView({behavior:"smooth",block:"start"}),80);
   px("CalcResultado",{regiao:reg.n,veredito:V.tipo});
 }
