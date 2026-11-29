@@ -42,6 +42,7 @@ const CONFIG = {
   // MailerLite → Forms → Embedded form → URL do "action" do formulário
   ENDPOINT: "https://assets.mailerlite.com/jsonp/2567441/forms/195428163171386735/subscribe",
   LINK_EBOOK: "https://chk.eduzz.com/7WXQ2NG49A",   // checkout do Método
+  LINK_ELOPEMENT: "",                               // checkout do ebook Elopement (casamento a dois)
   WHATSAPP: "5521971637626",                        // casamento a dois e Mentoria
   INSTAGRAM: "https://instagram.com/naitaliaeucaso"
 };
@@ -434,6 +435,18 @@ body.com-barra{padding-bottom:74px}
     <a class="cta ouro" id="linkEbook" style="text-decoration:none;text-align:center;display:block" href="#">Quero o Método</a>
   </div>
 
+  <div class="oferta" id="ofertaEbookDois">
+    <span class="etiqueta o">O próximo passo</span>
+    <h3 class="of-tit">Cabe. Agora vem<br>o <em class="ouro-txt">como</em> de vocês dois.</h3>
+    <ul class="entrega">
+      <li><b>Onde elopar</b>As regiões que funcionam para um casamento a dois, e o que cada uma pede.</li>
+      <li><b>O caminho da igreja</b>Do civil ao sim na Itália, com o cronograma de trás para frente.</li>
+      <li><b>O essencial do dia</b>O que registra, o que você veste e sente, e o que vira memória do lugar.</li>
+    </ul>
+    <p class="preco">Ebook Elopement · <b>R$ 97</b></p>
+    <a class="cta ouro" id="linkElopement" style="text-decoration:none;text-align:center;display:block" href="#">Quero o ebook Elopement</a>
+  </div>
+
   <div class="oferta" id="ofertaDois">
     <span class="etiqueta o">Mentoria Elopement</span>
     <h3 class="of-tit">Para quem quer casar a dois<br>com alguém <em class="ouro-txt">do seu lado</em>.</h3>
@@ -688,12 +701,15 @@ function mostrar(R,nome){
   }
   $("blocoBonus").style.display=bonus?"":"none"; $("bonusTxt").textContent=bonus;
 
-  $("ofertaMetodo").style.display = "";
+  const temElop=!!CONFIG.LINK_ELOPEMENT;
+  $("ofertaMetodo").style.display = (st.pax===2 && temElop) ? "none" : "";
+  $("ofertaEbookDois").style.display = (st.pax===2 && temElop) ? "" : "none";
   $("ofertaDois").style.display   = st.pax===2 ? "" : "none";
   document.querySelector(".bloco.mentoria").style.display = st.pax===2 ? "none" : "";
 
   $("resultado").classList.add("on","fade");
   $("perguntas").style.display="none";
+  if(st.pax===2 && temElop){ $("barraMetodo").href=CONFIG.LINK_ELOPEMENT; $("barraMetodo").querySelector("b").textContent="Ebook Elopement"; $("barraPreco").textContent="R$ 97 · o caminho a dois"; }
   $("barraMetodo").classList.add("on"); document.body.classList.add("com-barra");
   setTimeout(()=>$("resultado").scrollIntoView({behavior:"smooth",block:"start"}),80);
   px("CalcResultado",{regiao:reg.n,veredito:V.tipo});
@@ -701,7 +717,7 @@ function mostrar(R,nome){
 
 /* ═══ LINKS E PREÇO ═══ */
 const WA = t=>"https://wa.me/"+CONFIG.WHATSAPP+"?text="+encodeURIComponent(t);
-$("linkEbook").href=CONFIG.LINK_EBOOK; $("barraMetodo").href=CONFIG.LINK_EBOOK; $("ig").href=CONFIG.INSTAGRAM;
+$("linkEbook").href=CONFIG.LINK_EBOOK; if(CONFIG.LINK_ELOPEMENT) $("linkElopement").href=CONFIG.LINK_ELOPEMENT; $("barraMetodo").href=CONFIG.LINK_EBOOK; $("ig").href=CONFIG.INSTAGRAM;
 $("linkDois").href=WA("Oi, Vívi! Fiz a calculadora e quero saber da Mentoria Elopement.");
 $("linkMentoria").href=WA("Oi, Vívi! Fiz a calculadora e quero saber da Mentoria Diretrice.");
 ["linkEbook","barraMetodo"].forEach(id=>$(id).addEventListener("click",()=>{try{fbq("track","InitiateCheckout");}catch(e){}}));
